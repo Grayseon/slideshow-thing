@@ -5,15 +5,22 @@ import { Card, CardContent, CardTitle } from "@/components/ui/card"
 import { FullFileUpload } from "@/components/ui/full-file-upload"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
-import { useState } from "react"
 import { useForm } from "@tanstack/react-form"
+import { uploadFilesAction } from "../actions/upload"
 
 export default function UploadPage() {
   const form = useForm({
     defaultValues: {
-      files: [],
-    } as {
-      files: File[]
+      files: [] as File[],
+    },
+    onSubmit: async ({ value }) => {
+      const formData = new FormData()
+
+      for (const file of value.files) {
+        formData.append("files", file)
+      }
+
+      await uploadFilesAction(formData)
     },
   })
 
@@ -26,7 +33,14 @@ export default function UploadPage() {
         Upload
       </CardTitle>
       <CardContent>
-        <form className="flex flex-col gap-2">
+        <form
+          className="flex flex-col gap-2"
+          onSubmit={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            form.handleSubmit()
+          }}
+        >
           <form.Field name={"files" as never}>
             {(field) => (
               <FullFileUpload
@@ -47,4 +61,3 @@ export default function UploadPage() {
     </Card>
   )
 }
-

@@ -10,8 +10,8 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "apps/*": "npm run format",
-    "packages/*": "npm run format"
+    "apps/**": "npm run format",
+    "packages/**": "npm run format"
   },
   "devDependencies": {
     "husky": "^9.1.7",
