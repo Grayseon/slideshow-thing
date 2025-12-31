@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { Geist, Geist_Mono, Inter } from "next/font/google"
+import "@repo/lib/constants"
 import "./globals.css"
-import { Card, CardTitle, CardContent } from "@/components/ui/card"
-import { Toaster } from "react-hot-toast"
+import Providers from "./providers"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -31,7 +31,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-screen flex justify-center items-center`}
       >
-        {children}
+        <Providers>{children}</Providers>
       </body>
     </html>
   )
