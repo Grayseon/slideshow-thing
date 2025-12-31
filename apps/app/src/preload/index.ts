@@ -1,16 +1,25 @@
-import { contextBridge } from 'electron'
-import { electronAPI } from '@electron-toolkit/preload'
+import { contextBridge } from "electron"
+import { electronAPI } from "@electron-toolkit/preload"
+import fs from "fs"
+import { SS_PATH } from "@repo/lib/constants"
+import path from "path"
 
-// Custom APIs for renderer
-const api = {}
+const api = {
+  getConfig: () => {
+    const configPath = path.join(SS_PATH, "config.json")
+    return JSON.parse(fs.readFileSync(configPath, "utf-8"))
+  },
+  loadImage: (path: string) => {
+    const buffer = fs.readFileSync(path)
+    return new Blob([buffer])
+  },
+  SS_PATH,
+}
 
-// Use `contextBridge` APIs to expose Electron APIs to
-// renderer only if context isolation is enabled, otherwise
-// just add to the DOM global.
 if (process.contextIsolated) {
   try {
-    contextBridge.exposeInMainWorld('electron', electronAPI)
-    contextBridge.exposeInMainWorld('api', api)
+    contextBridge.exposeInMainWorld("electron", electronAPI)
+    contextBridge.exposeInMainWorld("api", api)
   } catch (error) {
     console.error(error)
   }

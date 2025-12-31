@@ -1,9 +1,9 @@
 "use server"
 
-import { metadataSchema } from "@/lib/metadata-schema"
 import path from "path"
 import z from "zod"
 import fs from "fs"
+import { metadataSchema } from "@repo/lib/constants"
 
 export default async function editFileAction(formData: FormData) {
   const formObj = Object.fromEntries(formData.entries())

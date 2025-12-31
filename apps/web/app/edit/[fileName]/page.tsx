@@ -11,8 +11,6 @@ import { z } from "zod"
 import { useForm } from "@tanstack/react-form"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { metadataSchema } from "@/lib/metadata-schema"
-import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
 import editFileAction from "@/app/actions/edit"
 import {
@@ -21,6 +19,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { metadataSchema } from "@repo/lib/constants"
 
 function EditForm({
   file,

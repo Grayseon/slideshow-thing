@@ -2,7 +2,7 @@
 
 import path from "path"
 import fs from "fs"
-import { metadataSchema } from "@/lib/metadata-schema"
+import { metadataSchema } from "@repo/lib/constants"
 
 export default async function getFileAction(formData: FormData) {
   const file = formData.get("file")?.toString()!

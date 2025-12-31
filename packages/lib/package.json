@@ -4,6 +4,7 @@
   "type": "module",
   "private": true,
   "dependencies": {
-    "dotenv": "^17.2.3"
+    "dotenv": "^17.2.3",
+    "zod": "^4.2.1"
   }
 }

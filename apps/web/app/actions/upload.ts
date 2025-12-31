@@ -1,6 +1,6 @@
 "use server"
 
-import { metadataSchema } from "@/lib/metadata-schema"
+import { metadataSchema } from "@repo/lib/constants"
 import fs from "fs"
 import path from "path"
 import z from "zod"

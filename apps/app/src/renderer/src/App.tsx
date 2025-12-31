@@ -1,34 +1,63 @@
-import Versions from './components/Versions'
-import electronLogo from './assets/electron.svg'
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { metadataSchema } from "@repo/lib/constants"
+import z from "zod"
+import path from "path"
+
+type Slide = z.infer<typeof metadataSchema>
 
 function App(): React.JSX.Element {
-  const ipcHandle = (): void => window.electron.ipcRenderer.send('ping')
+  const SS_PATH = useMemo(() => window.api.SS_PATH, [])
+  console.log(SS_PATH)
+  const [config, setConfig] = useState<Record<string, Slide>>(() =>
+    window.api.getConfig(),
+  )
+  const [index, setIndex] = useState(0)
+  const timeoutRef = useRef<number | null>(null)
+
+  const slides = useMemo(() => Object.values(config), [config])
+  const currentSlide = slides[index]
+
+  const nextSlide = useCallback(() => {
+    setIndex((i) => (i + 1) % slides.length)
+    setConfig(window.api.getConfig())
+  }, [slides.length])
+
+  useEffect(() => {
+    if (!currentSlide) return
+
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+    }
+
+    timeoutRef.current = window.setTimeout(
+      nextSlide,
+      currentSlide.duration * 1000,
+    )
+
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    }
+  }, [currentSlide, nextSlide])
+
+  const imageUrl = useMemo(() => {
+    if (!currentSlide) return null
+    console.log(SS_PATH + "/uploads/" + Object.keys(config)[index])
+    const blob = window.api.loadImage(
+      SS_PATH + "/uploads/" + Object.keys(config)[index],
+    )
+    return URL.createObjectURL(blob)
+  }, [currentSlide])
+
+  if (!imageUrl) return <></>
 
   return (
-    <>
-      <img alt="logo" className="logo" src={electronLogo} />
-      <div className="creator">Powered by electron-vite</div>
-      <div className="text">
-        Build an Electron app with <span className="react">React</span>
-        &nbsp;and <span className="ts">TypeScript</span>
-      </div>
-      <p className="tip">
-        Please try pressing <code>F12</code> to open the devTool
-      </p>
-      <div className="actions">
-        <div className="action">
-          <a href="https://electron-vite.org/" target="_blank" rel="noreferrer">
-            Documentation
-          </a>
-        </div>
-        <div className="action">
-          <a target="_blank" rel="noreferrer" onClick={ipcHandle}>
-            Send IPC
-          </a>
-        </div>
-      </div>
-      <Versions></Versions>
-    </>
+    <img
+      src={imageUrl}
+      style={{
+        height: "100vh",
+        margin: "auto",
+      }}
+    />
   )
 }
 
