@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Inter } from "next/font/google"
 import "./globals.css"
 import { Card, CardTitle, CardContent } from "@/components/ui/card"
 import { Toaster } from "react-hot-toast"
-import { MotionCard } from "@/components/ui/motion-card"
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -32,11 +31,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-screen flex justify-center items-center`}
       >
-        <Toaster />
-        <MotionCard className="max-w-lg p-6 mx-auto">
-          <CardTitle>Image Slideshow</CardTitle>
-          <CardContent>{children}</CardContent>
-        </MotionCard>
+        {children}
       </body>
     </html>
   )
